@@ -8,8 +8,8 @@ Team members' actions appear only in the digest.
 
 | File | What it is | Where Claude reads it from |
 |---|---|---|
-| `profile.md` | People, working hours, priorities, autonomy and meeting rules. Edit this to change behaviour. | Read directly by the two below |
-| `scheduled-task/SKILL.md` | The 30-minute check: gather, act, write the dashboard | `~/.claude/scheduled-tasks/va-check/SKILL.md` (copy, by `install.sh`) |
+| `profile.md` (+ `profile-meetings.md`, `profile-calendar.md`, `profile-dashboard.md`) | People, hours, priorities and autonomy in the core; meeting, calendar and dashboard rules in the parts, read only when needed. Edit these to change behaviour. | Read directly by the two below |
+| `scheduled-task/SKILL.md` | The check: probe, stop if quiet, else gather, act, write the dashboard | `~/.claude/scheduled-tasks/va-check{,-offhours}/SKILL.md` (copies, by `install.sh`) |
 | `skill/SKILL.md` | The `/va` command: catch-up, scheduling, rule changes | `~/.claude/skills/va` (symlink to `skill/`) |
 | `install.sh` | Copies `scheduled-task/SKILL.md` into `~/.claude`. Git hooks run it after every commit, pull and branch switch. | Run by hand or by `../githooks` |
 | `dashboard.html` | Source of the dashboard page | Published at https://claude.ai/artifact/B41zYcuPDj9HM4C64A9jEa |
@@ -20,8 +20,9 @@ Team members' actions appear only in the digest.
 git clone <this repo> ~/scripts/agents
 ```
 
-Create the scheduled task in the Claude app first (Scheduled → new task with id `va-check`,
-cron `*/30 6-22 * * 1-5`). Then link the skill, install the task prompt and turn on the git hooks:
+Create the two scheduled tasks in the Claude app first, both on Sonnet with the folder set to
+`~/scripts/agents/va` (a code repo's CLAUDE.md and hooks would load on every run otherwise):
+`va-check`, cron `*/30 9-19 * * 1-5`, and `va-check-offhours`, cron `0 6-8,20-22 * * 1-5`. Then link the skill, install the task prompt and turn on the git hooks:
 
 ```bash
 ln -s ~/scripts/agents/va/skill ~/.claude/skills/va
