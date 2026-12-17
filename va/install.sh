@@ -27,7 +27,15 @@ install_file() {
   echo "va install: updated $dest."
 }
 
-install_file "$HERE/scheduled-task/SKILL.md" "$HOME/.claude/scheduled-tasks/va-check/SKILL.md"
+# Two tasks run the same prompt: va-check every 30 min in working hours, va-check-offhours hourly
+# around them. Skip a task the app hasn't created yet (the app must create it first).
+for task in va-check va-check-offhours; do
+  if [ -d "$HOME/.claude/scheduled-tasks/$task" ]; then
+    install_file "$HERE/scheduled-task/SKILL.md" "$HOME/.claude/scheduled-tasks/$task/SKILL.md"
+  else
+    echo "va install: no $task task yet; create it in the app, then run this again."
+  fi
+done
 
 if [ "${1:-}" = "--hooks" ]; then
   git -C "$HERE/.." config core.hooksPath githooks

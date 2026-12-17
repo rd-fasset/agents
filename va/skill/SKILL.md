@@ -5,14 +5,15 @@ description: Rikesh's virtual assistant. Use for "catch me up", "what needs me",
 
 # Rikesh's virtual assistant
 
-First, read `/Users/rikesh/scripts/agents/va/profile.md`. It holds the people, hours, priorities and
-autonomy rules. Load `ArtifactData` (and any connector tools you need) with ToolSearch.
+First, read `/Users/rikesh/scripts/agents/va/profile.md`, the core rules: people, hours, priorities
+and autonomy. Its table names three more files (`profile-meetings.md`, `profile-calendar.md`,
+`profile-dashboard.md`); read each one when the work below needs it. Load `ArtifactData` (and any connector tools you need) with ToolSearch.
 
 ## Catch me up (`/va`, "catch me up", "what did I miss")
 
-1. Run the gather → act → write steps from the scheduled task
-   (`/Users/rikesh/scripts/agents/va/scheduled-task/SKILL.md`), so the dashboard is current.
-   Its window starts at `meta/state.lastCheckedAt`.
+1. Run the scheduled task's steps (`/Users/rikesh/scripts/agents/va/scheduled-task/SKILL.md`),
+   so the dashboard is current, but always as a full run: skip its quiet exit, and do the
+   calendar sweep. Its window starts at `meta/state.lastCheckedAt`.
 2. Read the `items` collection and `meta/viewer.lastSeenAt`.
 3. Reply with a short briefing:
    - urgent items first, then items that need a decision or reply (say which drafts are
@@ -33,8 +34,8 @@ it (summary, sender, link, draft), act on it under the rules above, or set its `
 
 ## Meeting digest ("meeting digest", "what came out of my meetings", "digest for yesterday")
 
-1. Run the Meetings parts of the scheduled task (Step 1 reads, the Meetings gather in Step 2, meeting
-   actions in Step 3, items and digests in Step 4) for the range he asked for (default: today in
+1. Run the Meetings parts of the scheduled task (Step 0, the Meetings probe in Step 1, the reads in
+   Step 2, Meetings in Step 3, meeting actions in Step 3b, items and digests in Step 4) for the range he asked for (default: today in
    Melbourne). Meetings already in a digest are kept, not redone, unless he asks to redo them.
 2. Reply with the digest, one block per important meeting in start order:
    - title, time and who was there;
@@ -46,7 +47,7 @@ it (summary, sender, link, draft), act on it under the rules above, or set its `
 ## Schedule a meeting ("set up 30 min with Ubaid next week")
 
 - Find free slots that pass every auto-accept rule and every "Scheduling meetings I ask for"
-  rule in the profile, checking his calendar and the attendees' where visible (`suggest_time`).
+  rule in `profile-calendar.md`, checking his calendar and the attendees' where visible (`suggest_time`).
   Each slot must be inside every attendee's working hours, and back-to-back slots come first.
 - If every attendee is @fasset.com and a slot passes every rule, create the event without
   asking. Give it a short agenda line in the description. Then tell him what was booked.
@@ -54,12 +55,12 @@ it (summary, sender, link, draft), act on it under the rules above, or set its `
 
 ## Dashboard asks ("do my dashboard asks", "what did I ask the VA")
 
-Run Step 1 and Step 1b of the scheduled task now, write the changes, and list each ask with its
+Run Step 0 and Step 2b of the scheduled task now, write the changes, and list each ask with its
 result. Any `needs-you` ask is waiting for his yes here in chat.
 
 ## Change a rule ("never auto-accept on Fridays", "add #channel to watch")
 
-Edit the profile file directly. Then confirm the change in one line.
+Edit the profile file that holds that rule (`profile.md` or one of its three parts) directly. Then confirm the change in one line.
 
 ## Never
 
